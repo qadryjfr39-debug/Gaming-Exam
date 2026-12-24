@@ -110,7 +110,7 @@
       let cls='';
       if(quiz.mode==='practice'&&selected!==null){ if(i===q.answer) cls='correct'; else if(i===selected) cls='wrong'; }
       else if(selected===i) cls='selected';
-      const locked=quiz.mode==='practice'&&selected!==null;
+      const locked=selected!==null;
       return `<button class="option ${cls}" data-option="${i}" ${locked?'disabled':''}><span class="option-letter">${'ABCD'[i]}</span><span>${escapeHtml(option)}</span></button>`;
     }).join('');
     const feedback=$('#feedbackBox');
