@@ -32,6 +32,7 @@ jobs:
           source = lzma.decompress(base64.b64decode(packed))
           pathlib.Path("question_builder.py").write_bytes(source)
           PY
+          sed -i "/os.makedirs('\/mnt\/data\/farsisanj'/d" question_builder.py
       - name: Generate the 1000-question bank
         run: python question_builder.py
       - name: Prepare Pages artifact
