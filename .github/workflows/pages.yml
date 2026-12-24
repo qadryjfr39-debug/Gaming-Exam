@@ -23,12 +23,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Reassemble and decompress question builder
+        run: |
+          cat builder_parts/part-*.txt > question-builder.py.xz.b64
+          python - <<'PY'
+          import base64, lzma, pathlib
+          packed = pathlib.Path("question-builder.py.xz.b64").read_bytes()
+          source = lzma.decompress(base64.b64decode(packed))
+          pathlib.Path("question_builder.py").write_bytes(source)
+          PY
+      - name: Generate the 1000-question bank
+        run: python question_builder.py
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p public
+          cp index.html styles.css app.js manifest.webmanifest favicon.svg service-worker.js questions.json.gz.b64 public/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public/
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
