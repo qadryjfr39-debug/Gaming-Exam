@@ -41,6 +41,8 @@ jobs:
           cp index.html styles.css app.js manifest.webmanifest favicon.svg service-worker.js questions.json.gz.b64 public/
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
