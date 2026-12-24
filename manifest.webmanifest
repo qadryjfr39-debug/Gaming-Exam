@@ -1,0 +1,12 @@
+{
+  "name": "فارسی‌سنج | آزمون و تمرین فارسی",
+  "short_name": "فارسی‌سنج",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#101d35",
+  "icons": [{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
