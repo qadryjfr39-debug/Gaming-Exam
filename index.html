@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="فارسی‌سنج؛ تمرین و آزمون فارسی با ۱۰۰۰ پرسش از آسان تا خیلی سخت">
+  <title>فارسی‌سنج | آزمون و تمرین فارسی</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="صفحه اصلی فارسی‌سنج">
+        <span class="brand-mark">ف</span>
+        <span><b>فارسی‌سنج</b><small>یادگیری باهوش‌تر، نه حفظ کردن بیشتر</small></span>
+      </a>
+      <nav class="main-nav" aria-label="ناوبری اصلی">
+        <button class="nav-link active" data-view="home">خانه</button>
+        <button class="nav-link" data-view="bank">بانک سؤال</button>
+        <button class="nav-link" data-view="progress">کارنامه من</button>
+      </nav>
+      <button id="themeToggle" class="icon-btn" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+    </header>
+
+    <main id="mainContent">
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> آزمایشگاه مهارت‌های فارسی</span>
+            <h1>فارسی را فقط <em>نخوان؛</em><br>بلد شو.</h1>
+            <p>از یک تمرین کوتاه تا آزمون سخت و نفس‌گیر؛ مهارت‌های فارسی را با پرسش‌های متنوع بسنج، اشتباه‌هایت را بشناس و پیشرفتت را دنبال کن.</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="startQuick">شروع آزمون سریع <span>←</span></button>
+              <button class="btn ghost" data-go="bank">گشتن در بانک سؤال</button>
+            </div>
+            <div class="hero-note"><span class="pulse-dot"></span> بدون نیاز به ساخت حساب کاربری</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="book-illustration"><div class="book-spine"></div><div class="book-page"><span>الف</span><i></i><i></i><i></i><i></i></div></div>
+            <div class="float-chip chip-one">۱۰۰۰ پرسش</div>
+            <div class="float-chip chip-two">۴ سطح دشواری</div>
+            <div class="float-chip chip-three">✦ فارسی</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon indigo">▤</span><div><strong id="totalStat">۱۰۰۰</strong><small>پرسش آماده</small></div></article>
+          <article class="stat-card"><span class="stat-icon mint">◈</span><div><strong id="categoryStat">۱۰</strong><small>حوزه مهارتی</small></div></article>
+          <article class="stat-card"><span class="stat-icon amber">↗</span><div><strong>۴</strong><small>سطح دشواری</small></div></article>
+          <article class="stat-card"><span class="stat-icon rose">◎</span><div><strong id="attemptStat">۰</strong><small>آزمون انجام‌شده</small></div></article>
+        </div>
+
+        <section class="section-block setup-section">
+          <div class="section-heading"><div><span class="eyebrow">آماده‌ای؟</span><h2>آزمونت را تنظیم کن</h2></div><span class="subtle">چند انتخاب ساده و شروع</span></div>
+          <div class="setup-grid">
+            <label class="field"><span>حوزهٔ آزمون</span><select id="homeCategory"><option value="all">همهٔ حوزه‌ها</option></select></label>
+            <label class="field"><span>سطح دشواری</span><select id="homeDifficulty"><option value="all">همهٔ سطح‌ها</option><option>آسان</option><option>متوسط</option><option>سخت</option><option>خیلی سخت</option></select></label>
+            <label class="field"><span>نوع آزمون</span><select id="homeMode"><option value="practice">تمرینی با پاسخ تشریحی</option><option value="exam">آزمون استاندارد</option><option value="timed">آزمون زمان‌دار</option></select></label>
+            <label class="field"><span>تعداد پرسش</span><select id="homeCount"><option>۵</option><option selected>۱۰</option><option>۲۰</option><option>۲۵</option><option>۵۰</option></select></label>
+          </div>
+          <div class="setup-footer"><p id="poolHint">برای هر آزمون، پرسش‌ها از بانک به‌صورت تصادفی انتخاب می‌شوند.</p><button class="btn primary" id="startConfigured">ساخت آزمون <span>←</span></button></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><span class="eyebrow">مسیر یادگیری</span><h2>از کجا شروع کنیم؟</h2></div><button class="text-btn" data-go="bank">همهٔ دسته‌ها ←</button></div>
+          <div id="categoryCards" class="category-grid"></div>
+        </section>
+        <section class="quote-strip"><span class="quote-mark">“</span><div><b>هر اشتباه، یک سرنخ است.</b><p>فارسی‌سنج فقط نمره نمی‌دهد؛ توضیح می‌دهد چرا یک پاسخ درست یا نادرست است.</p></div><span class="quote-decoration">فارسی</span></section>
+      </section>
+
+      <section id="quizView" class="view">
+        <div class="quiz-topline"><button class="back-btn" id="quitQuiz">← خروج از آزمون</button><div class="quiz-meta"><span id="quizModeLabel">تمرینی</span><span id="timerWrap" hidden>زمان باقی‌مانده: <b id="timer">۰۱:۰۰</b></span></div></div>
+        <div class="quiz-progress-wrap"><div class="progress-label"><span id="progressText">پرسش ۱ از ۱۰</span><span id="progressPercent">۱۰٪</span></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></div>
+        <article class="question-card">
+          <div class="question-kicker"><span id="questionCategory">نقش‌های دستوری</span><span id="questionLevel" class="level-pill">متوسط</span></div>
+          <div class="question-number" id="questionNumber">پرسش ۰۱</div>
+          <h2 id="questionText">متن پرسش در این قسمت نمایش داده می‌شود.</h2>
+          <div id="hintBox" class="hint-box" hidden></div>
+          <div id="optionsList" class="options-list"></div>
+          <div id="feedbackBox" class="feedback-box" hidden></div>
+          <div class="question-actions"><button id="hintButton" class="btn subtle-btn">؟ راهنمایی</button><button id="bookmarkButton" class="btn subtle-btn">☆ نشان‌کردن</button><span class="action-spacer"></span><button id="nextQuestion" class="btn primary" disabled>پرسش بعدی <span>←</span></button></div>
+        </article>
+        <div class="quiz-footnote">پاسخ‌ها با پایان آزمون ارزیابی می‌شوند. پیشرفت این دستگاه در همین مرورگر ذخیره می‌شود.</div>
+      </section>
+
+      <section id="resultsView" class="view">
+        <div class="results-header"><span class="eyebrow">گزارش عملکرد</span><h1 id="resultTitle">آزمون به پایان رسید</h1><p id="resultSubtitle">نتیجهٔ این نوبت را بررسی کن.</p></div>
+        <div class="result-score-card"><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">۰</strong><small>درصد</small></div></div><div class="score-copy"><span class="eyebrow">نتیجهٔ تو</span><h2 id="scoreHeading">مسیرت را ادامه بده</h2><p id="scoreMessage">با مرور پاسخ‌ها می‌توانی مهارتت را بهتر کنی.</p><div class="score-mini-stats"><span><b id="correctCount">۰</b> درست</span><span><b id="wrongCount">۰</b> نادرست</span><span><b id="skipCount">۰</b> بی‌پاسخ</span></div></div></div>
+        <div class="section-heading review-heading"><div><span class="eyebrow">یادگیری از پاسخ‌ها</span><h2>بررسی پرسش‌ها</h2></div><button class="text-btn" id="toggleAllReview">نمایش همه</button></div>
+        <div id="reviewList" class="review-list"></div>
+        <div class="results-actions"><button class="btn primary" id="retryWrong">تمرین پرسش‌های اشتباه</button><button class="btn secondary" id="newExam">آزمون تازه</button><button class="btn ghost" data-go="home">بازگشت به خانه</button></div>
+      </section>
+
+      <section id="bankView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">مرجع تمرین</span><h1>بانک سؤال</h1><p>در میان ۱۰۰۰ پرسش جست‌وجو کن و مهارت موردنظرت را تمرین کن.</p></div><div class="bank-total"><b id="bankTotal">۱۰۰۰</b><span>پرسش</span></div></div>
+        <div class="bank-toolbar"><label class="search-field"><span>⌕</span><input id="bankSearch" type="search" placeholder="جست‌وجو در متن پرسش یا موضوع..."></label><select id="bankCategory"><option value="all">همهٔ دسته‌ها</option></select><select id="bankDifficulty"><option value="all">همهٔ سطح‌ها</option><option>آسان</option><option>متوسط</option><option>سخت</option><option>خیلی سخت</option></select><select id="bankTopic"><option value="all">همهٔ موضوع‌ها</option></select></div>
+        <div class="bank-summary"><span id="bankSummary">۱۰۰۰ پرسش پیدا شد</span><span>نمایش ۲۰ پرسش در هر صفحه</span></div>
+        <div id="bankList" class="bank-list"></div>
+        <div class="pagination"><button id="prevPage" class="btn ghost small">قبلی</button><span id="pageLabel">صفحه ۱</span><button id="nextPage" class="btn ghost small">بعدی</button></div>
+      </section>
+
+      <section id="progressView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">رد پای یادگیری</span><h1>کارنامهٔ من</h1><p>تلاش‌ها و نتیجه‌های قبلی در همین مرورگر ثبت می‌شوند.</p></div><button id="clearProgress" class="text-btn danger-text">پاک کردن تاریخچه</button></div>
+        <div class="stats-grid progress-stats"><article class="stat-card"><span class="stat-icon indigo">▤</span><div><strong id="historyAttempts">۰</strong><small>آزمون انجام‌شده</small></div></article><article class="stat-card"><span class="stat-icon mint">✓</span><div><strong id="historyAccuracy">۰٪</strong><small>میانگین پاسخ درست</small></div></article><article class="stat-card"><span class="stat-icon amber">◷</span><div><strong id="historyAnswered">۰</strong><small>پرسش پاسخ‌داده‌شده</small></div></article><article class="stat-card"><span class="stat-icon rose">☆</span><div><strong id="bookmarkCount">۰</strong><small>پرسش نشان‌شده</small></div></article></div>
+        <section class="section-block history-section"><div class="section-heading"><div><span class="eyebrow">آخرین تلاش‌ها</span><h2>تاریخچهٔ آزمون‌ها</h2></div></div><div id="historyList" class="history-list"></div></section>
+        <section class="section-block"><div class="section-heading"><div><span class="eyebrow">برای مرور بعدی</span><h2>پرسش‌های نشان‌شده</h2></div></div><div id="savedList" class="bank-list"></div></section>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="brand compact"><span class="brand-mark">ف</span><b>فارسی‌سنج</b></div><p>ساخته‌شده برای تمرین، کشف و پیشرفت در زبان فارسی.</p><span>نسخهٔ ۱.۰</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
