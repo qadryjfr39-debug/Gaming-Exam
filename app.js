@@ -223,7 +223,7 @@
       if(!('DecompressionStream' in window))throw new Error('مرورگر از بازکردن بانک فشرده پشتیبانی نمی‌کند.');
       const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       questions=await new Response(stream).json();
-      if(!Array.isArray(questions)||questions.length!==1000)throw new Error('بانک پرسش نامعتبر است.');
+      if(!Array.isArray(questions)||questions.length!==2000)throw new Error('بانک پرسش نامعتبر است.');
       renderCategories(); events();
       if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
     } catch(error) {
