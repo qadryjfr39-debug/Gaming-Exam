@@ -33,8 +33,10 @@ jobs:
           pathlib.Path("question_builder.py").write_bytes(source)
           PY
           sed -i "/os.makedirs('\/mnt\/data\/farsisanj'/d" question_builder.py
-      - name: Generate the 1000-question bank
+      - name: Generate the legacy source bank before specialization
         run: python question_builder.py
+      - name: Expand and specialize the question bank
+        run: python specialize_bank.py
       - name: Prepare Pages artifact
         run: |
           mkdir -p public
