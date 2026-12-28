@@ -1,4 +1,4 @@
-const CACHE_NAME = 'farsisanj-v1';
+const CACHE_NAME = 'farsisanj-v2';
 const APP_FILES = ['./', './index.html', './styles.css', './app.js', './questions.json.gz.b64', './manifest.webmanifest', './favicon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
